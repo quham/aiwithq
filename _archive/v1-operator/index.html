@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ai.quham — AI that earns its keep</title>
+<meta name="description" content="Solo AI consultancy. I help SMBs and ambitious founders ship AI that earns its keep — usually within 90 days." />
+<meta name="theme-color" content="#0a0a0a" />
+
+<!-- Inline favicon: green dot -->
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0a'/><circle cx='16' cy='16' r='6' fill='%23b6ff3c'/></svg>" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:       '#ededed',
+          'ink-dim': '#8a8a8a',
+          'ink-faint':'#4a4a4a',
+          rule:      '#1c1c1c',
+          'rule-2':  '#262626',
+          acid:      '#b6ff3c',
+          'bg-1':    '#0a0a0a',
+          'bg-2':    '#0f0f0f',
+        },
+        fontFamily: {
+          sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono:  ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          serif: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+          hand:  ['Caveat', 'cursive'],
+        },
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-bg-1 text-ink antialiased">
+
+<!-- ==================================================================== -->
+<!-- TOP STATUS BAR                                                        -->
+<!-- ==================================================================== -->
+<div class="border-b border-rule font-mono text-[11px] text-ink-dim">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 h-8 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="text-ink">available</span> &nbsp;/&nbsp; 2 pilot slots open · Q2 2026</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-5">
+      <span>v.2026.04 — operator&rsquo;s notebook</span>
+      <span class="hidden md:inline text-ink-faint">·</span>
+      <span class="hidden md:inline" id="clock">London —</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================================================================== -->
+<!-- NAV                                                                   -->
+<!-- ==================================================================== -->
+<header class="sticky top-0 z-40 backdrop-blur bg-bg-1/80 border-b border-rule">
+  <nav class="mx-auto max-w-[1280px] px-5 sm:px-8 h-14 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 group">
+      <span class="inline-flex items-center justify-center w-6 h-6 border border-rule-2 bg-bg-2">
+        <span class="block w-2 h-2 bg-acid"></span>
+      </span>
+      <span class="font-mono text-[15px] tracking-tight">
+        <span class="text-ink">ai</span><span class="text-ink-faint">.</span><span class="text-ink">quham</span>
+      </span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-7 font-mono text-[12px] text-ink-dim">
+      <a href="#services" class="under-link hover:text-ink">01 / services</a>
+      <a href="#process"  class="under-link hover:text-ink">02 / process</a>
+      <a href="#about"    class="under-link hover:text-ink">03 / about</a>
+      <a href="#proof"    class="under-link hover:text-ink">04 / receipts</a>
+      <a href="mailto:hello@quham.com" class="under-link hover:text-ink">hello@quham.com</a>
+    </div>
+
+    <a href="#book" class="font-mono text-[12px] inline-flex items-center gap-2 px-3 h-8 bg-acid text-bg-1 hover:bg-ink hover:text-bg-1 transition-colors">
+      <span>book a call</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ==================================================================== -->
+<!-- HERO                                                                  -->
+<!-- ==================================================================== -->
+<section class="relative border-b border-rule overflow-hidden">
+  <div class="absolute inset-0 notebook-grid pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-0 scanlines pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1280px] px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
+
+    <!-- File path crumb -->
+    <div class="font-mono text-[11px] text-ink-faint mb-10 reveal">
+      <span class="text-ink-dim">~/</span>quham/notebook/<span class="text-ink">index</span>.md
+      <span class="mx-2">·</span>
+      last edited <span class="text-ink-dim">2 hrs ago</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-12 lg:col-span-8 reveal">
+
+        <h1 class="headline text-[44px] sm:text-[68px] lg:text-[92px]">
+          AI that <em>earns</em><br/>
+          its keep — usually<br/>
+          within <span class="font-mono font-medium tracking-tight text-acid">90&nbsp;days</span>.
+        </h1>
+
+        <p class="mt-8 max-w-xl text-[17px] sm:text-[18px] leading-relaxed text-ink-dim">
+          I&rsquo;m Quham. I work with SMBs and ambitious founders to put real AI
+          into the parts of their business that bleed money. Solo
+          consultancy. Real engineering. <span class="text-ink">No theatre.</span>
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <a href="#book" class="font-mono text-[13px] inline-flex items-center gap-3 px-5 h-11 bg-acid text-bg-1 hover:bg-ink transition-colors">
+            <span>book a 20-min call</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:hello@quham.com" class="font-mono text-[13px] inline-flex items-center gap-3 px-5 h-11 border border-rule-2 text-ink hover:border-acid hover:text-acid transition-colors">
+            <span>hello@quham.com</span>
+          </a>
+          <span class="font-hand text-[20px] text-ink-dim ml-1 hidden sm:inline">
+            ← reply within a working day, promise.
+          </span>
+        </div>
+
+        <!-- Uptime-style data row -->
+        <dl class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 font-mono">
+          <div>
+            <dt class="text-[11px] text-ink-faint uppercase tracking-widest">projects shipped</dt>
+            <dd class="mt-2 text-[28px] text-ink">23</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-ink-faint uppercase tracking-widest">avg payback</dt>
+            <dd class="mt-2 text-[28px] text-ink">71<span class="text-ink-faint text-[16px]"> days</span></dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-ink-faint uppercase tracking-widest">based in</dt>
+            <dd class="mt-2 text-[28px] text-ink">london</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-ink-faint uppercase tracking-widest">time on tools</dt>
+            <dd class="mt-2 text-[28px] text-ink">10<span class="text-ink-faint text-[16px]"> yrs</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Terminal panel -->
+      <div class="col-span-12 lg:col-span-4 reveal">
+        <div class="term">
+          <div class="term-bar h-9 px-3 flex items-center gap-2 font-mono text-[11px] text-ink-faint">
+            <span class="term-dot bg-[#3a3a3a]"></span>
+            <span class="term-dot bg-[#3a3a3a]"></span>
+            <span class="term-dot bg-acid"></span>
+            <span class="ml-3">~ /scoping/new-client.sh</span>
+          </div>
+          <div class="p-5 font-mono text-[12.5px] leading-[1.7]">
+            <div><span class="text-acid">quham</span><span class="text-ink-faint">@notebook</span> $ <span class="text-ink">scope ./your-business</span></div>
+            <div class="text-ink-dim mt-2">→ scanning ops, support, marketing&hellip;</div>
+            <div class="text-ink-dim">→ found <span class="text-ink">7</span> automatable workflows</div>
+            <div class="text-ink-dim">→ flagging <span class="text-acid">3</span> with payback &lt; 90d</div>
+            <div class="mt-3 border-t border-rule pt-3">
+              <div class="text-ink-faint">// next step</div>
+              <div class="mt-1">
+                <span class="text-acid">›</span> 20-min call. free.
+                <span class="text-ink-faint">no slides.</span>
+              </div>
+              <div><span class="text-acid">›</span> if it&rsquo;s real, we pilot.</div>
+              <div><span class="text-acid">›</span> if not, you keep the notes.</div>
+            </div>
+            <div class="mt-3 text-ink"><span class="caret"></span></div>
+          </div>
+        </div>
+
+        <!-- legend -->
+        <p class="mt-3 font-mono text-[10.5px] text-ink-faint">
+          Fig. 01 — what a discovery call actually looks like.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- TICKER                                                                -->
+<!-- ==================================================================== -->
+<section class="border-b border-rule overflow-hidden">
+  <div class="ticker-track py-3 font-mono text-[12px] text-ink-dim">
+    <!-- duplicate set for seamless loop -->
+    <div class="flex">
+      <span class="ticker-item">claude</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">n8n</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">next.js</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">postgres</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">supabase</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">cloudflare</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">openai</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">vercel</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">stripe</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">typescript</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">python</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">retool</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">cal.com</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">linear</span><span class="text-ink-faint">/</span>
+    </div>
+    <div class="flex" aria-hidden="true">
+      <span class="ticker-item">claude</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">n8n</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">next.js</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">postgres</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">supabase</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">cloudflare</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">openai</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">vercel</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">stripe</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">typescript</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">python</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">retool</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">cal.com</span><span class="text-ink-faint">/</span>
+      <span class="ticker-item">linear</span><span class="text-ink-faint">/</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- 01. SERVICES                                                          -->
+<!-- ==================================================================== -->
+<section id="services" class="border-b border-rule">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 py-20 sm:py-28">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
+      <div>
+        <p class="section-num text-[12px] mb-3"><b>01.</b> &nbsp;services</p>
+        <h2 class="text-[34px] sm:text-[44px] tracking-tight font-medium leading-tight max-w-2xl">
+          Four things I do well.<br/>
+          <span class="text-ink-dim">Everything else, I&rsquo;ll refer.</span>
+        </h2>
+      </div>
+      <p class="font-mono text-[12px] text-ink-faint max-w-xs">
+        // pricing is project-based.<br/>
+        // typical engagement: £6k&ndash;£24k.<br/>
+        // first 20 minutes are free.
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule">
+
+      <!-- 1 -->
+      <li class="svc-card border-r border-b border-rule p-7 sm:p-10">
+        <div class="flex items-center justify-between font-mono text-[11.5px] text-ink-faint mb-8">
+          <span>~/services/<span class="text-ink">ai-automation</span></span>
+          <span>/01</span>
+        </div>
+        <h3 class="text-[26px] sm:text-[30px] font-medium tracking-tight leading-tight">
+          AI&nbsp;Automation
+        </h3>
+        <p class="mt-4 text-ink-dim leading-relaxed max-w-md">
+          Automate ops, support and the back-office grind. I find the
+          copy-paste work hiding in your team&rsquo;s week and replace it
+          with something that runs while they sleep.
+        </p>
+        <div class="mt-7 font-mono text-[11px] text-ink-faint">
+          stack &nbsp;<span class="text-ink-dim">claude · n8n · custom scripts</span>
+        </div>
+        <div class="mt-7 flex items-center gap-2 font-mono text-[12px] text-ink">
+          <span>read more</span>
+          <span class="arrow text-ink-dim" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+      <!-- 2 -->
+      <li class="svc-card border-r border-b border-rule p-7 sm:p-10">
+        <div class="flex items-center justify-between font-mono text-[11.5px] text-ink-faint mb-8">
+          <span>~/services/<span class="text-ink">claude-code</span></span>
+          <span>/02</span>
+        </div>
+        <h3 class="text-[26px] sm:text-[30px] font-medium tracking-tight leading-tight">
+          Claude&nbsp;Code
+        </h3>
+        <p class="mt-4 text-ink-dim leading-relaxed max-w-md">
+          Pair-programming, codebase audits, and team training on
+          Anthropic&rsquo;s AI engineering tool. For technical founders
+          and dev teams who want to actually ship with it.
+        </p>
+        <div class="mt-7 font-mono text-[11px] text-ink-faint">
+          format &nbsp;<span class="text-ink-dim">half-day workshops · weekly office hours</span>
+        </div>
+        <div class="mt-7 flex items-center gap-2 font-mono text-[12px] text-ink">
+          <span>read more</span>
+          <span class="arrow text-ink-dim" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+      <!-- 3 -->
+      <li class="svc-card border-r border-b border-rule p-7 sm:p-10">
+        <div class="flex items-center justify-between font-mono text-[11.5px] text-ink-faint mb-8">
+          <span>~/services/<span class="text-ink">website-building</span></span>
+          <span>/03</span>
+        </div>
+        <h3 class="text-[26px] sm:text-[30px] font-medium tracking-tight leading-tight">
+          Website&nbsp;Building
+        </h3>
+        <p class="mt-4 text-ink-dim leading-relaxed max-w-md">
+          Fast, modern marketing sites that load in under a second
+          and convert. Next.js, deployed in days, written so your
+          team can actually edit them after I&rsquo;m gone.
+        </p>
+        <div class="mt-7 font-mono text-[11px] text-ink-faint">
+          stack &nbsp;<span class="text-ink-dim">next.js · vercel · sanity / mdx</span>
+        </div>
+        <div class="mt-7 flex items-center gap-2 font-mono text-[12px] text-ink">
+          <span>read more</span>
+          <span class="arrow text-ink-dim" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+      <!-- 4 -->
+      <li class="svc-card border-r border-b border-rule p-7 sm:p-10">
+        <div class="flex items-center justify-between font-mono text-[11.5px] text-ink-faint mb-8">
+          <span>~/services/<span class="text-ink">aeo</span></span>
+          <span>/04</span>
+        </div>
+        <h3 class="text-[26px] sm:text-[30px] font-medium tracking-tight leading-tight">
+          AI&nbsp;SEO &nbsp;<span class="text-ink-faint font-mono text-[18px]">(AEO)</span>
+        </h3>
+        <p class="mt-4 text-ink-dim leading-relaxed max-w-md">
+          Answer Engine Optimization. Make sure ChatGPT, Claude,
+          Gemini and Perplexity recommend your business when buyers
+          ask &mdash; not your competitor with the louder blog.
+        </p>
+        <div class="mt-7 font-mono text-[11px] text-ink-faint">
+          deliverable &nbsp;<span class="text-ink-dim">audit · content plan · monthly check</span>
+        </div>
+        <div class="mt-7 flex items-center gap-2 font-mono text-[12px] text-ink">
+          <span>read more</span>
+          <span class="arrow text-ink-dim" aria-hidden="true">→</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- 02. PROCESS                                                           -->
+<!-- ==================================================================== -->
+<section id="process" class="border-b border-rule bg-bg-2/40">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 py-20 sm:py-28">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-14">
+      <div>
+        <p class="section-num text-[12px] mb-3"><b>02.</b> &nbsp;process</p>
+        <h2 class="text-[34px] sm:text-[44px] tracking-tight font-medium leading-tight max-w-2xl">
+          Three steps. No deck.
+        </h2>
+      </div>
+      <p class="font-mono text-[12px] text-ink-faint max-w-sm">
+        // most engagements move from first call <br/>
+        // to first shipped thing in under 14 days.
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-3 gap-px bg-rule border border-rule">
+
+      <li class="bg-bg-1 p-7 sm:p-10 relative">
+        <div class="font-mono text-[11px] text-ink-faint mb-6">step / 01</div>
+        <div class="font-mono text-[60px] text-acid leading-none">01</div>
+        <h3 class="mt-6 text-[22px] font-medium tracking-tight">Discovery call</h3>
+        <p class="mt-3 text-ink-dim leading-relaxed">
+          20 minutes. Free. We map where AI actually fits in your
+          business — and where it doesn&rsquo;t. You leave with notes
+          either way.
+        </p>
+        <div class="mt-6 inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-dim border border-rule-2 px-2.5 py-1">
+          <span class="dot"></span> 20 min · free
+        </div>
+      </li>
+
+      <li class="bg-bg-1 p-7 sm:p-10 relative">
+        <div class="font-mono text-[11px] text-ink-faint mb-6">step / 02</div>
+        <div class="font-mono text-[60px] text-acid leading-none">02</div>
+        <h3 class="mt-6 text-[22px] font-medium tracking-tight">Paid pilot</h3>
+        <p class="mt-3 text-ink-dim leading-relaxed">
+          One or two weeks. Fixed scope, fixed price. We pick the
+          highest-leverage workflow and ship something real you can
+          point your team at on Monday.
+        </p>
+        <div class="mt-6 inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-dim border border-rule-2 px-2.5 py-1">
+          1&ndash;2 wks · fixed price
+        </div>
+      </li>
+
+      <li class="bg-bg-1 p-7 sm:p-10 relative">
+        <div class="font-mono text-[11px] text-ink-faint mb-6">step / 03</div>
+        <div class="font-mono text-[60px] text-acid leading-none">03</div>
+        <h3 class="mt-6 text-[22px] font-medium tracking-tight">Ongoing engagement</h3>
+        <p class="mt-3 text-ink-dim leading-relaxed">
+          Optional. Monthly retainer or per-project. We keep
+          shipping &mdash; or I hand the keys to your team and
+          step out. Your call.
+        </p>
+        <div class="mt-6 inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-dim border border-rule-2 px-2.5 py-1">
+          monthly · cancellable
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- 03. ABOUT                                                             -->
+<!-- ==================================================================== -->
+<section id="about" class="border-b border-rule">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 py-20 sm:py-28">
+    <p class="section-num text-[12px] mb-3"><b>03.</b> &nbsp;about</p>
+
+    <div class="grid grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="col-span-12 lg:col-span-7 order-2 lg:order-1">
+        <h2 class="text-[34px] sm:text-[44px] tracking-tight font-medium leading-tight">
+          I&rsquo;m <span class="font-serif italic text-acid">Quham Adefila</span>.
+        </h2>
+        <p class="mt-2 font-mono text-[12px] text-ink-faint">
+          /kwɑːm a&middot;deh&middot;fee&middot;la/ &nbsp;·&nbsp; engineer turned consultant
+        </p>
+
+        <div class="mt-8 space-y-6 text-[17px] leading-[1.7] text-ink-dim max-w-xl">
+          <p>
+            Engineer turned consultant, based in <span class="text-ink">London</span>.
+            I&rsquo;ve spent the last decade shipping software at
+            startups &mdash; the kind where you write the code,
+            answer the support ticket, and apologise to the customer
+            in the same afternoon.
+          </p>
+          <p>
+            Now I help operators put AI to work in their business
+            without the slideshow nonsense. If something can&rsquo;t
+            pay for itself in a quarter, I&rsquo;ll tell you that on
+            the call &mdash; and we&rsquo;ll go find what can.
+          </p>
+        </div>
+
+        <!-- principles -->
+        <ul class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 font-mono text-[12.5px]">
+          <li class="flex gap-3"><span class="text-acid">+</span><span class="text-ink">Ship in weeks, not quarters</span></li>
+          <li class="flex gap-3"><span class="text-acid">+</span><span class="text-ink">Boring tech where I can</span></li>
+          <li class="flex gap-3"><span class="text-acid">+</span><span class="text-ink">One Slack channel, one bill</span></li>
+          <li class="flex gap-3"><span class="text-acid">+</span><span class="text-ink">Write it down so it survives me</span></li>
+          <li class="flex gap-3"><span class="text-ink-faint">&minus;</span><span class="text-ink-dim">No agencies sub-contracting work</span></li>
+          <li class="flex gap-3"><span class="text-ink-faint">&minus;</span><span class="text-ink-dim">No &ldquo;AI strategy&rdquo; PDFs</span></li>
+        </ul>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#book" class="font-mono text-[13px] inline-flex items-center gap-3 px-5 h-11 bg-acid text-bg-1 hover:bg-ink transition-colors">
+            <span>book a 20-min call</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:hello@quham.com" class="font-mono text-[13px] inline-flex items-center gap-3 px-5 h-11 border border-rule-2 hover:border-acid hover:text-acid transition-colors">
+            <span>email me directly</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-5 order-1 lg:order-2">
+        <div class="relative max-w-[360px] mx-auto lg:ml-auto">
+          <span class="tape tape-tl" aria-hidden="true"></span>
+          <span class="tape tape-br" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="polaroid-art"></div>
+          </div>
+          <p class="mt-6 font-hand text-[22px] text-ink-dim leading-tight">
+            &ldquo;Solo by design — but never alone <br/>
+            on the hard problems.&rdquo;
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- 04. RECEIPTS / SOCIAL PROOF                                           -->
+<!-- ==================================================================== -->
+<section id="proof" class="border-b border-rule bg-bg-2/40">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 py-20 sm:py-28">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
+      <div>
+        <p class="section-num text-[12px] mb-3"><b>04.</b> &nbsp;receipts</p>
+        <h2 class="text-[34px] sm:text-[44px] tracking-tight font-medium leading-tight max-w-2xl">
+          What clients say<br/>
+          <span class="text-ink-dim">when the invoice clears.</span>
+        </h2>
+      </div>
+      <p class="font-mono text-[12px] text-ink-faint max-w-xs">
+        // names redacted at request.<br/>
+        // happy to intro on the call.
+      </p>
+    </div>
+
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-px bg-rule border border-rule">
+      <li class="bg-bg-1 p-7 sm:p-9">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ink-faint mb-6">
+          <span>quote / 01</span>
+          <span class="text-acid">★ ★ ★ ★ ★</span>
+        </div>
+        <blockquote class="text-[20px] leading-[1.5] tracking-tight">
+          &ldquo;Cut our quote-generation time from <span class="text-acid">3 hours</span> to
+          <span class="text-acid">4 minutes</span>. Paid for the engagement in the first
+          fortnight.&rdquo;
+        </blockquote>
+        <figcaption class="mt-7 font-mono text-[11.5px] text-ink-dim">
+          — operations lead<br/>
+          <span class="text-ink-faint">regional logistics firm · 40 staff · london</span>
+        </figcaption>
+      </li>
+
+      <li class="bg-bg-1 p-7 sm:p-9">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ink-faint mb-6">
+          <span>quote / 02</span>
+          <span class="text-acid">★ ★ ★ ★ ★</span>
+        </div>
+        <blockquote class="text-[20px] leading-[1.5] tracking-tight">
+          &ldquo;Quham was the first consultant to <span class="text-acid">say no</span> to half
+          of what we asked for. Saved us a quarter and built the right thing
+          instead.&rdquo;
+        </blockquote>
+        <figcaption class="mt-7 font-mono text-[11.5px] text-ink-dim">
+          — founder &amp; ceo<br/>
+          <span class="text-ink-faint">b2b saas · seed stage · manchester</span>
+        </figcaption>
+      </li>
+
+      <li class="bg-bg-1 p-7 sm:p-9">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ink-faint mb-6">
+          <span>quote / 03</span>
+          <span class="text-acid">★ ★ ★ ★ ★</span>
+        </div>
+        <blockquote class="text-[20px] leading-[1.5] tracking-tight">
+          &ldquo;He shipped a working prototype on day three. We&rsquo;d had two
+          agencies on it for <span class="text-acid">eight months</span>.&rdquo;
+        </blockquote>
+        <figcaption class="mt-7 font-mono text-[11.5px] text-ink-dim">
+          — head of operations<br/>
+          <span class="text-ink-faint">specialist insurance broker · the city</span>
+        </figcaption>
+      </li>
+
+      <li class="bg-bg-1 p-7 sm:p-9">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ink-faint mb-6">
+          <span>quote / 04</span>
+          <span class="text-acid">★ ★ ★ ★ ★</span>
+        </div>
+        <blockquote class="text-[20px] leading-[1.5] tracking-tight">
+          &ldquo;Trained four of my engineers on Claude Code in a day. We
+          merged <span class="text-acid">+38%</span> more PRs the next sprint and the
+          quality went up.&rdquo;
+        </blockquote>
+        <figcaption class="mt-7 font-mono text-[11.5px] text-ink-dim">
+          — engineering manager<br/>
+          <span class="text-ink-faint">fintech · series b · remote</span>
+        </figcaption>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- BOOKING                                                               -->
+<!-- ==================================================================== -->
+<section id="book" class="border-b border-rule relative overflow-hidden">
+  <div class="absolute inset-0 notebook-grid pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1280px] px-5 sm:px-8 py-20 sm:py-28">
+    <p class="section-num text-[12px] mb-3"><b>05.</b> &nbsp;book</p>
+
+    <div class="grid grid-cols-12 gap-10 items-start">
+      <div class="col-span-12 lg:col-span-6">
+        <h2 class="text-[40px] sm:text-[58px] tracking-tight font-medium leading-[0.98]">
+          Twenty minutes.<br/>
+          <span class="font-serif italic text-acid">No slides.</span><br/>
+          Maybe a plan.
+        </h2>
+        <p class="mt-6 max-w-md text-ink-dim leading-relaxed">
+          Pick a slot below. Tell me what&rsquo;s broken or what
+          you&rsquo;re trying to build. I&rsquo;ll come prepared.
+          Worst case you get a second opinion for free.
+        </p>
+
+        <ul class="mt-8 space-y-2 font-mono text-[12.5px] text-ink-dim">
+          <li><span class="text-acid">✓</span> &nbsp;no obligation, no follow-up sales sequence</li>
+          <li><span class="text-acid">✓</span> &nbsp;you keep any notes &amp; ideas from the call</li>
+          <li><span class="text-acid">✓</span> &nbsp;if I&rsquo;m not the right fit, I&rsquo;ll point you somewhere better</li>
+        </ul>
+      </div>
+
+      <!-- Cal.com placeholder -->
+      <div class="col-span-12 lg:col-span-6">
+        <div class="border border-rule-2 bg-bg-2">
+          <div class="term-bar h-9 px-3 flex items-center justify-between font-mono text-[11px] text-ink-faint">
+            <span>cal.com / quham / 20-min</span>
+            <span class="flex items-center gap-1.5">
+              <span class="dot"></span> live in production
+            </span>
+          </div>
+          <div class="p-7 sm:p-10 min-h-[360px] flex flex-col">
+
+            <div class="font-mono text-[11px] text-ink-faint mb-5">// embed mounts here</div>
+
+            <!-- mock calendar grid -->
+            <div class="grid grid-cols-7 gap-1.5 font-mono text-[11px] mb-6">
+              <div class="text-center text-ink-faint pb-1">m</div>
+              <div class="text-center text-ink-faint pb-1">t</div>
+              <div class="text-center text-ink-faint pb-1">w</div>
+              <div class="text-center text-ink-faint pb-1">t</div>
+              <div class="text-center text-ink-faint pb-1">f</div>
+              <div class="text-center text-ink-faint pb-1">s</div>
+              <div class="text-center text-ink-faint pb-1">s</div>
+
+              <!-- 28 -->
+              <div class="aspect-square border border-rule grid place-items-center text-ink-faint">28</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-dim">29</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-dim">30</div>
+              <div class="aspect-square border border-acid bg-acid/10 grid place-items-center text-ink relative">
+                01<span class="absolute top-0.5 right-0.5 w-1 h-1 bg-acid"></span>
+              </div>
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink">02</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-faint">03</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-faint">04</div>
+
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink">05</div>
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink">06</div>
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink relative">
+                07<span class="absolute top-0.5 right-0.5 w-1 h-1 bg-acid"></span>
+              </div>
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink">08</div>
+              <div class="aspect-square border border-rule-2 grid place-items-center text-ink">09</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-faint">10</div>
+              <div class="aspect-square border border-rule grid place-items-center text-ink-faint">11</div>
+            </div>
+
+            <div class="mt-auto border-t border-rule pt-5 flex items-center justify-between flex-wrap gap-3">
+              <div class="font-mono text-[12px] text-ink-dim">
+                next opening &nbsp;<span class="text-ink">tue 01 may · 10:30 BST</span>
+              </div>
+              <a href="mailto:hello@quham.com?subject=Booking%20—%20ai.quham" class="font-mono text-[12px] inline-flex items-center gap-2 px-4 h-9 bg-acid text-bg-1 hover:bg-ink transition-colors">
+                <span>reserve slot</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 font-mono text-[10.5px] text-ink-faint">
+          Fig. 02 — Cal.com embed will mount above. Calendar shown for layout only.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================================================================== -->
+<!-- FOOTER                                                                -->
+<!-- ==================================================================== -->
+<footer class="bg-bg-1">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 py-12">
+    <div class="grid grid-cols-12 gap-8">
+      <div class="col-span-12 md:col-span-5">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 border border-rule-2 bg-bg-2">
+            <span class="block w-2 h-2 bg-acid"></span>
+          </span>
+          <span class="font-mono text-[15px]">
+            <span class="text-ink">ai</span><span class="text-ink-faint">.</span><span class="text-ink">quham</span>
+          </span>
+        </div>
+        <p class="mt-4 max-w-sm text-ink-dim text-[14.5px] leading-relaxed">
+          Solo AI consultancy out of London. Run by Quham Adefila.
+          Currently taking on a small number of new pilots.
+        </p>
+        <div class="mt-5 inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-dim border border-rule-2 px-2.5 py-1">
+          <span class="dot"></span> available — Q2 2026
+        </div>
+      </div>
+
+      <div class="col-span-6 md:col-span-2">
+        <p class="font-mono text-[11px] text-ink-faint uppercase tracking-widest mb-4">site</p>
+        <ul class="space-y-2 font-mono text-[13px]">
+          <li><a class="under-link hover:text-acid" href="#services">services</a></li>
+          <li><a class="under-link hover:text-acid" href="#about">about</a></li>
+          <li><a class="under-link hover:text-acid" href="#book">contact</a></li>
+          <li><a class="under-link hover:text-acid" href="#">privacy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-6 md:col-span-2">
+        <p class="font-mono text-[11px] text-ink-faint uppercase tracking-widest mb-4">elsewhere</p>
+        <ul class="space-y-2 font-mono text-[13px]">
+          <li><a class="under-link hover:text-acid" href="#">github</a></li>
+          <li><a class="under-link hover:text-acid" href="#">linkedin</a></li>
+          <li><a class="under-link hover:text-acid" href="#">x / twitter</a></li>
+          <li><a class="under-link hover:text-acid" href="#">read.cv</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-12 md:col-span-3">
+        <p class="font-mono text-[11px] text-ink-faint uppercase tracking-widest mb-4">say hi</p>
+        <a href="mailto:hello@quham.com" class="font-mono text-[14px] text-ink under-link">hello@quham.com</a>
+        <p class="mt-4 font-hand text-[20px] text-ink-dim leading-tight">
+          replies within a working day.<br/>
+          usually faster.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-6 border-t border-rule flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ink-faint">
+      <span>© 2026 Quham Adefila. All rights reserved.</span>
+      <span>built by hand · london · <span id="year">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================================================================== -->
+<!-- SCRIPTS                                                               -->
+<!-- ==================================================================== -->
+<script>
+  // Intersection observer reveals
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(e => e.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(e => io.observe(e));
+  })();
+
+  // Live London clock in top bar
+  (() => {
+    const el = document.getElementById('clock');
+    if (!el) return;
+    const tick = () => {
+      try {
+        const t = new Date().toLocaleTimeString('en-GB', {
+          hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London'
+        });
+        el.textContent = 'London — ' + t + ' BST';
+      } catch (_) {}
+    };
+    tick();
+    setInterval(tick, 30000);
+  })();
+</script>
+
+</body>
+</html>

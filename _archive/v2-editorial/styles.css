@@ -1,0 +1,267 @@
+/* ============================================================
+   ai.quham — Editorial
+   A small stylesheet for things Tailwind utilities can't say
+   ============================================================ */
+
+:root {
+  --paper:        #f3ede1;
+  --paper-warm:   #ece4d3;
+  --ink:          #1f1d1a;
+  --ink-soft:     #4a463f;
+  --rule:         #cdc3b0;
+  --terracotta:   #b8442d;
+  --terracotta-d: #8e3220;
+  --gold:         #a88037;
+}
+
+/* Typography ------------------------------------------------ */
+html { font-family: 'Newsreader', Georgia, serif; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display { font-family: 'Fraunces', 'Times New Roman', serif; font-optical-sizing: auto; }
+.font-body    { font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; }
+.font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* Small caps label, the kind you see on magazine departments */
+.label-sc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.label-sc--accent { color: var(--terracotta); }
+
+/* Display headline tuning */
+.display {
+  font-family: 'Fraunces', serif;
+  font-weight: 360;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+}
+
+/* Italic in Fraunces is gorgeous — used sparingly for emphasis */
+.display em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  color: var(--terracotta);
+}
+
+/* Drop cap (About) ------------------------------------------ */
+.dropcap::first-letter {
+  font-family: 'Fraunces', serif;
+  font-weight: 380;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  float: left;
+  font-size: 5.4em;
+  line-height: 0.82;
+  padding: 0.08em 0.12em 0 0;
+  margin-right: 0.06em;
+  color: var(--terracotta);
+}
+
+/* Paper grain ----------------------------------------------- */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.08  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hairline rules -------------------------------------------- */
+.rule        { border-top: 1px solid var(--rule); }
+.rule-strong { border-top: 1.5px solid var(--ink); }
+.rule-double {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height: 5px;
+}
+
+/* Top masthead double-rule */
+.masthead-rule {
+  height: 4px;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 100%;
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Service entry ornament */
+.essay-num {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--terracotta);
+  letter-spacing: -0.04em;
+}
+
+/* Buttons --------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  border: 1px solid var(--ink);
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--terracotta); border-color: var(--terracotta); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--terracotta); }
+
+/* Marquee ticker (subtle, not gimmicky) */
+.ticker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  display: flex;
+  gap: 3rem;
+  animation: marquee 60s linear infinite;
+}
+.ticker span::before {
+  content: "✦";
+  display: inline-block;
+  margin-right: 1rem;
+  color: var(--terracotta);
+  transform: translateY(-1px);
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Author portrait — etched line drawing (no silhouette) ----- */
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-warm);
+  border: 1px solid var(--ink);
+  padding: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgba(31,29,26,0.04) 22px 23px),
+    radial-gradient(ellipse at 50% 35%, #efe6d2 0%, #e3d6b9 60%, #c8b88f 100%);
+  overflow: hidden;
+}
+
+/* Process steps connector */
+.step-rule {
+  height: 1px;
+  background: var(--ink);
+  position: relative;
+}
+.step-rule::after {
+  content: "";
+  position: absolute;
+  right: -1px; top: -3px;
+  width: 7px; height: 7px;
+  background: var(--terracotta);
+  transform: rotate(45deg);
+}
+
+/* Pull quote */
+.pullquote {
+  font-family: 'Fraunces', serif;
+  font-weight: 350;
+  font-variation-settings: "SOFT" 60, "opsz" 144;
+  font-style: italic;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+/* Booking placeholder */
+.cal-placeholder {
+  border: 1px dashed var(--ink);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(31,29,26,0.04) 14px 15px);
+}
+
+/* Tiny entrance — staggered for the hero only */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: reveal 0.9s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .reveal-1 { animation-delay: 0.05s; }
+  .reveal-2 { animation-delay: 0.20s; }
+  .reveal-3 { animation-delay: 0.35s; }
+  .reveal-4 { animation-delay: 0.50s; }
+  .reveal-5 { animation-delay: 0.65s; }
+}
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Link affordances throughout */
+a.read-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+a.read-link:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+
+/* Selection */
+::selection { background: var(--terracotta); color: var(--paper); }
+
+/* Footer wordmark */
+.wordmark {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-style: italic;
+  font-size: clamp(80px, 14vw, 220px);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: var(--ink);
+}
+
+/* Subscript/superscript folios */
+.folio {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ai.quham — AI that earns its keep, in 90 days</title>
+  <meta name="description" content="Solo AI consultancy for SMBs and ambitious founders. Automation, Claude Code, AEO, websites. Real engineering. Usually shipped within 90 days." />
+  <meta name="theme-color" content="#0a0b0f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+            display: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#08090d',
+              800: '#0a0b0f',
+              700: '#11131a',
+              600: '#171a23',
+              500: '#1f2330',
+              400: '#2a2f3e',
+              300: '#3b4154',
+            },
+            bone: '#f5f3ee',
+            paper: '#efece4',
+            accent: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            },
+            signal: '#a5f3a0',
+            warn:   '#fbbf24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='18' font-weight='700' fill='%233b82f6'%3Eq%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="bg-ink-800 text-bone font-sans antialiased selection:bg-accent-500/40 selection:text-white">
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-ink-800/80 backdrop-blur supports-[backdrop-filter]:bg-ink-800/60">
+    <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-8 h-14">
+      <a href="#top" class="flex items-center gap-2.5 text-bone">
+        <span class="grid h-6 w-6 place-items-center rounded-[5px] bg-accent-500 font-mono text-[13px] font-bold text-ink-900">q</span>
+        <span class="font-mono text-[14px] tracking-tight"><span class="text-white/55">ai.</span><span class="text-white">quham</span></span>
+        <span class="ml-2 hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+          <span class="block h-1.5 w-1.5 rounded-full bg-signal animate-pulse-slow"></span> Booking · Apr
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[13.5px] text-white/65">
+        <a class="hover:text-white transition-colors" href="#scorer">Demo</a>
+        <a class="hover:text-white transition-colors" href="#services">Services</a>
+        <a class="hover:text-white transition-colors" href="#process">Process</a>
+        <a class="hover:text-white transition-colors" href="#about">About</a>
+      </nav>
+
+      <a href="#book" class="group inline-flex items-center gap-2 rounded-full bg-bone px-3.5 py-1.5 text-[13px] font-medium text-ink-900 hover:bg-white transition-colors">
+        Book a call
+        <svg class="h-3 w-3 transition-transform group-hover:translate-x-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO + DEMO ============ -->
+    <section class="relative overflow-hidden">
+      <!-- atmospheric bg -->
+      <div class="hero-grid pointer-events-none absolute inset-0 opacity-[0.55]"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-gradient-to-b from-accent-500/[0.07] via-transparent to-transparent"></div>
+      <div class="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[820px] -translate-x-1/2 bg-accent-500/[0.10] blur-[120px]"></div>
+
+      <div class="relative mx-auto max-w-[1320px] px-5 sm:px-8 pt-12 sm:pt-20 pb-20">
+
+        <!-- crumb -->
+        <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-white/45">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="block h-1.5 w-1.5 rounded-full bg-signal"></span>
+            Live demo
+          </span>
+          <span class="text-white/20">/</span>
+          <span>AEO scorer · v0.3</span>
+          <span class="text-white/20 hidden sm:inline">/</span>
+          <span class="hidden sm:inline">London · GMT</span>
+        </div>
+
+        <!-- headline grid -->
+        <div class="mt-6 grid grid-cols-12 gap-x-6 gap-y-10">
+          <div class="col-span-12 lg:col-span-7">
+            <h1 class="font-display text-[clamp(2.4rem,6.2vw,4.6rem)] leading-[0.98] tracking-[-0.035em] text-white">
+              AI that <span class="font-serif italic font-normal text-white/95">earns</span> its keep —
+              <span class="relative whitespace-nowrap">
+                in 90 days.
+                <svg class="absolute -bottom-2 left-0 h-2 w-full text-accent-500" viewBox="0 0 200 8" preserveAspectRatio="none" fill="none">
+                  <path d="M2 6 C 60 1, 140 1, 198 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+            <p class="mt-7 max-w-[560px] text-[17px] leading-[1.55] text-white/65">
+              I'm Quham — a solo consultant who helps SMBs and ambitious founders ship AI that pays for itself.
+              <span class="text-white/85">Real engineering. No theatre. No twelve-deck readouts.</span>
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12.5px] text-white/55">
+              <span class="font-mono uppercase tracking-[0.16em] text-white/40">Try it →</span>
+              <span>Drop your URL below.</span>
+              <span class="text-white/30">·</span>
+              <span>Get a real-feeling AEO score in two seconds.</span>
+            </div>
+          </div>
+
+          <!-- side meta column -->
+          <aside class="col-span-12 lg:col-span-5 lg:pl-10 lg:border-l lg:border-white/10">
+            <dl class="grid grid-cols-3 gap-y-5 gap-x-3 text-[12px]">
+              <div>
+                <dt class="font-mono uppercase tracking-[0.16em] text-white/40">Stack</dt>
+                <dd class="mt-1.5 text-white/85">Claude · n8n · Next</dd>
+              </div>
+              <div>
+                <dt class="font-mono uppercase tracking-[0.16em] text-white/40">Engagements</dt>
+                <dd class="mt-1.5 text-white/85">2-week pilot · then ongoing</dd>
+              </div>
+              <div>
+                <dt class="font-mono uppercase tracking-[0.16em] text-white/40">Based</dt>
+                <dd class="mt-1.5 text-white/85">London · works UK / EU / US-East</dd>
+              </div>
+              <div class="col-span-3 mt-2 border-t border-white/5 pt-5">
+                <dt class="font-mono uppercase tracking-[0.16em] text-white/40">Currently shipping</dt>
+                <dd class="mt-2 space-y-1.5 text-white/75">
+                  <div class="flex items-baseline justify-between gap-3 font-mono text-[12px]">
+                    <span>AEO audit · 6-seat agency</span><span class="text-signal/90">live</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-3 font-mono text-[12px]">
+                    <span>Support triage bot · DTC brand</span><span class="text-warn/90">in pilot</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-3 font-mono text-[12px]">
+                    <span>Claude Code training · 4 devs</span><span class="text-white/45">scoping</span>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- ============ THE DEMO ============ -->
+        <div id="scorer" class="mt-14 sm:mt-16">
+
+          <!-- demo frame chrome -->
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-700/60 shadow-[0_30px_120px_-30px_rgba(59,130,246,0.35),0_0_0_1px_rgba(255,255,255,0.02)_inset]">
+
+            <!-- chrome bar -->
+            <div class="flex items-center justify-between border-b border-white/5 bg-ink-800/80 px-4 sm:px-5 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="block h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="block h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="block h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="ml-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">aeo-scorer · interactive</span>
+              </div>
+              <div class="hidden sm:flex items-center gap-3 font-mono text-[11px] text-white/40">
+                <span>chatgpt</span><span class="text-white/15">·</span><span>claude</span><span class="text-white/15">·</span><span>gemini</span><span class="text-white/15">·</span><span>perplexity</span>
+              </div>
+            </div>
+
+            <!-- input row -->
+            <form id="scoreForm" class="flex flex-col sm:flex-row items-stretch gap-3 p-4 sm:p-6 border-b border-white/5">
+              <label class="relative flex-1 group">
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/35 group-focus-within:text-accent-400 transition-colors">URL</span>
+                <input
+                  id="urlInput"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="https://yourcompany.com"
+                  class="w-full rounded-xl border border-white/10 bg-ink-800/80 pl-12 pr-4 py-4 font-mono text-[15px] text-white placeholder:text-white/25 focus:outline-none focus:border-accent-500/60 focus:ring-2 focus:ring-accent-500/20 transition"
+                />
+              </label>
+              <button id="scoreBtn" type="submit"
+                class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-4 text-[14px] font-semibold text-white hover:bg-accent-600 active:bg-accent-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_10px_40px_-10px_rgba(59,130,246,0.6)]">
+                <span id="scoreBtnLabel">Score it</span>
+                <svg id="scoreBtnIcon" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+              </button>
+            </form>
+
+            <!-- result area -->
+            <div id="resultArea" class="relative">
+
+              <!-- IDLE / suggestions -->
+              <div id="idleState" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-4 sm:p-6">
+                <button class="suggest group text-left rounded-lg border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 px-4 py-3 transition" data-url="stripe.com">
+                  <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Try</div>
+                  <div class="mt-1 font-mono text-[13px] text-white">stripe.com</div>
+                  <div class="mt-1 text-[12px] text-white/50">Big brand, deep schema</div>
+                </button>
+                <button class="suggest group text-left rounded-lg border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 px-4 py-3 transition" data-url="local-plumber.co.uk">
+                  <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Try</div>
+                  <div class="mt-1 font-mono text-[13px] text-white">local-plumber.co.uk</div>
+                  <div class="mt-1 text-[12px] text-white/50">Typical SMB site</div>
+                </button>
+                <button class="suggest group text-left rounded-lg border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 px-4 py-3 transition" data-url="quham.com">
+                  <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Try</div>
+                  <div class="mt-1 font-mono text-[13px] text-white">quham.com</div>
+                  <div class="mt-1 text-[12px] text-white/50">Easter egg</div>
+                </button>
+              </div>
+
+              <!-- LOADING state -->
+              <div id="loadingState" class="hidden p-4 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
+                  <!-- log -->
+                  <div class="rounded-lg border border-white/8 bg-ink-800/60 p-4 font-mono text-[12.5px]">
+                    <div class="text-white/40">→ scan started for <span id="loadingUrl" class="text-white/85"></span></div>
+                    <ul id="logList" class="mt-3 space-y-2">
+                      <li data-stage="0" class="log-item flex items-center gap-3 text-white/40"><span class="log-dot"></span><span>Fetching page</span><span class="log-time ml-auto"></span></li>
+                      <li data-stage="1" class="log-item flex items-center gap-3 text-white/40"><span class="log-dot"></span><span>Querying ChatGPT</span><span class="log-time ml-auto"></span></li>
+                      <li data-stage="2" class="log-item flex items-center gap-3 text-white/40"><span class="log-dot"></span><span>Querying Claude</span><span class="log-time ml-auto"></span></li>
+                      <li data-stage="3" class="log-item flex items-center gap-3 text-white/40"><span class="log-dot"></span><span>Querying Perplexity</span><span class="log-time ml-auto"></span></li>
+                    </ul>
+                  </div>
+
+                  <!-- skeleton score -->
+                  <div class="rounded-lg border border-white/8 bg-ink-800/60 p-5">
+                    <div class="flex items-center gap-4">
+                      <div class="h-24 w-24 rounded-full bg-white/5 skeleton"></div>
+                      <div class="flex-1 space-y-2">
+                        <div class="h-3 w-2/3 rounded bg-white/5 skeleton"></div>
+                        <div class="h-3 w-1/2 rounded bg-white/5 skeleton"></div>
+                        <div class="h-3 w-3/4 rounded bg-white/5 skeleton"></div>
+                      </div>
+                    </div>
+                    <div class="mt-5 space-y-2.5">
+                      <div class="h-2 w-full rounded bg-white/5 skeleton"></div>
+                      <div class="h-2 w-full rounded bg-white/5 skeleton"></div>
+                      <div class="h-2 w-full rounded bg-white/5 skeleton"></div>
+                      <div class="h-2 w-full rounded bg-white/5 skeleton"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RESULT state -->
+              <div id="resultState" class="hidden p-4 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-6">
+
+                  <!-- gauge card -->
+                  <div class="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ink-700 to-ink-800 p-5">
+                    <div class="flex items-center justify-between">
+                      <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">AEO score</div>
+                      <div id="resultDomain" class="font-mono text-[11px] text-white/55 truncate max-w-[55%] text-right"></div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-5">
+                      <div class="relative h-32 w-32 shrink-0">
+                        <div id="gauge" class="gauge h-full w-full"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                          <span id="scoreNum" class="font-display text-[42px] leading-none font-semibold text-white tabular-nums">0</span>
+                          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mt-1">out of 100</span>
+                        </div>
+                      </div>
+                      <div class="flex-1">
+                        <div id="scoreVerdict" class="font-display text-[18px] leading-tight text-white"></div>
+                        <p id="scoreBlurb" class="mt-2 text-[13px] leading-relaxed text-white/60"></p>
+                      </div>
+                    </div>
+
+                    <div class="mt-5 grid grid-cols-4 gap-2 text-center">
+                      <div class="rounded-md border border-white/8 bg-white/[0.02] py-2">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">GPT</div>
+                        <div id="engGPT" class="mt-0.5 font-mono text-[12px] text-white">–</div>
+                      </div>
+                      <div class="rounded-md border border-white/8 bg-white/[0.02] py-2">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">CLD</div>
+                        <div id="engCLD" class="mt-0.5 font-mono text-[12px] text-white">–</div>
+                      </div>
+                      <div class="rounded-md border border-white/8 bg-white/[0.02] py-2">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">GEM</div>
+                        <div id="engGEM" class="mt-0.5 font-mono text-[12px] text-white">–</div>
+                      </div>
+                      <div class="rounded-md border border-white/8 bg-white/[0.02] py-2">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">PPX</div>
+                        <div id="engPPX" class="mt-0.5 font-mono text-[12px] text-white">–</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- breakdown + improvements -->
+                  <div class="space-y-5">
+                    <div class="rounded-xl border border-white/10 bg-ink-700/40 p-5">
+                      <div class="flex items-center justify-between">
+                        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">Breakdown</div>
+                        <div class="font-mono text-[11px] text-white/40">4 signals</div>
+                      </div>
+                      <ul id="bars" class="mt-4 space-y-3.5"></ul>
+                    </div>
+
+                    <div class="rounded-xl border border-white/10 bg-ink-700/40 p-5">
+                      <div class="flex items-center justify-between">
+                        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">Improvements</div>
+                        <div class="font-mono text-[11px] text-white/40">priority order</div>
+                      </div>
+                      <ul id="fixes" class="mt-4 space-y-3 text-[14px] text-white/85"></ul>
+
+                      <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-accent-500/25 bg-accent-500/[0.07] p-4">
+                        <div class="text-[13.5px] text-white/85">Want me to fix this for you?</div>
+                        <a href="#book" class="inline-flex items-center gap-2 rounded-md bg-accent-500 px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-accent-600 transition-colors">
+                          Book a 20-min call
+                          <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-3 px-1 text-[11.5px] text-white/40">
+                  <span>Demo scorer — heuristics, not a real audit. The paid version reads your sitemap, schema, and citations across all 4 engines.</span>
+                  <button id="resetBtn" class="font-mono uppercase tracking-[0.16em] hover:text-white transition-colors">↺ reset</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- below-demo strip -->
+          <div class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12.5px] text-white/50">
+            <div class="flex items-center gap-3">
+              <span class="font-mono uppercase tracking-[0.16em] text-white/40">Built for</span>
+              <span>operators who'd rather see a thing than read about it.</span>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <span class="block h-1.5 w-1.5 rounded-full bg-signal animate-pulse-slow"></span>
+              <span class="text-white/55">2 pilot slots · April</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="bg-bone text-ink-900">
+      <div class="mx-auto max-w-[1320px] px-5 sm:px-8 py-24">
+
+        <div class="grid grid-cols-12 gap-6">
+          <div class="col-span-12 lg:col-span-4">
+            <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-900/55">§ 02 · Services</div>
+            <h2 class="mt-4 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] tracking-[-0.03em]">
+              Four things,<br/>
+              <span class="font-serif italic font-normal">done properly.</span>
+            </h2>
+            <p class="mt-5 max-w-[360px] text-[15.5px] leading-relaxed text-ink-900/70">
+              I keep the menu short on purpose. Each engagement either ships working software or it doesn't — there's no in-between.
+            </p>
+          </div>
+
+          <div class="col-span-12 lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink-900/10 rounded-2xl overflow-hidden border border-ink-900/10">
+
+            <article class="group relative bg-bone p-7 hover:bg-paper transition-colors">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-[11px] tracking-[0.16em] text-ink-900/45">01</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/45">Automation</span>
+              </div>
+              <h3 class="mt-5 font-display text-[22px] tracking-[-0.02em]">AI Automation</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-900/70">Automate ops, support, and back-office workflows. Free your team from copy-paste work.</p>
+              <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">Claude</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">n8n</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">custom scripts</span>
+              </div>
+            </article>
+
+            <article class="group relative bg-bone p-7 hover:bg-paper transition-colors">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-[11px] tracking-[0.16em] text-ink-900/45">02</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/45">For dev teams</span>
+              </div>
+              <h3 class="mt-5 font-display text-[22px] tracking-[-0.02em]">Claude Code</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-900/70">Pair programming, codebase audits, and team training on Anthropic's AI engineering tool. For technical founders and dev teams.</p>
+              <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">audits</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">workshops</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">pair-programming</span>
+              </div>
+            </article>
+
+            <article class="group relative bg-bone p-7 hover:bg-paper transition-colors">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-[11px] tracking-[0.16em] text-ink-900/45">03</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/45">Marketing site</span>
+              </div>
+              <h3 class="mt-5 font-display text-[22px] tracking-[-0.02em]">Website Building</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-900/70">Fast, modern marketing sites that load in under a second and convert. Next.js, deployed in days.</p>
+              <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">Next.js</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">Vercel</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">&lt; 1s LCP</span>
+              </div>
+            </article>
+
+            <article class="group relative bg-bone p-7 hover:bg-paper transition-colors">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-[11px] tracking-[0.16em] text-ink-900/45">04</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/45">↑ The demo above</span>
+              </div>
+              <h3 class="mt-5 font-display text-[22px] tracking-[-0.02em]">AI SEO (AEO)</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-900/70">Answer Engine Optimization. Make sure ChatGPT, Claude, Gemini, and Perplexity recommend your business when buyers ask.</p>
+              <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">schema</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">citations</span>
+                <span class="rounded-full border border-ink-900/15 px-2 py-0.5 text-ink-900/65">FAQ depth</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="bg-ink-800 text-bone relative overflow-hidden">
+      <div class="hero-grid pointer-events-none absolute inset-0 opacity-30"></div>
+      <div class="relative mx-auto max-w-[1320px] px-5 sm:px-8 py-24">
+
+        <div class="flex items-end justify-between flex-wrap gap-6">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">§ 03 · How we work</div>
+            <h2 class="mt-4 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] tracking-[-0.03em] text-white">
+              Three steps,<br/>
+              <span class="font-serif italic font-normal text-white/95">no surprises.</span>
+            </h2>
+          </div>
+          <p class="max-w-[420px] text-[15px] text-white/60">
+            Most engagements I take ship something usable inside two weeks of the kickoff call. The rest is iteration in the open.
+          </p>
+        </div>
+
+        <ol class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.06] rounded-2xl overflow-hidden border border-white/10">
+
+          <li class="relative bg-ink-700/60 p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-400">01 · Discovery</span>
+              <span class="font-mono text-[11px] text-white/40">free · 20 min</span>
+            </div>
+            <h3 class="mt-6 font-display text-[26px] tracking-[-0.02em] text-white">Discovery call</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-white/65">A short, honest conversation. We figure out whether AI is actually the right tool — and whether I'm the right person.</p>
+            <div class="mt-7 font-mono text-[11.5px] text-white/45 space-y-1">
+              <div>→ what's broken / what's slow</div>
+              <div>→ what good looks like</div>
+              <div>→ rough cost &amp; timeline</div>
+            </div>
+          </li>
+
+          <li class="relative bg-ink-700/60 p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-400">02 · Pilot</span>
+              <span class="font-mono text-[11px] text-white/40">paid · 1–2 weeks</span>
+            </div>
+            <h3 class="mt-6 font-display text-[26px] tracking-[-0.02em] text-white">Paid pilot</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-white/65">A small, fixed-scope chunk of work that proves it on your data. You walk away with a working artefact whether we continue or not.</p>
+            <div class="mt-7 font-mono text-[11.5px] text-white/45 space-y-1">
+              <div>→ scoped, fixed-price</div>
+              <div>→ shipped to a real environment</div>
+              <div>→ Loom walkthrough included</div>
+            </div>
+          </li>
+
+          <li class="relative bg-ink-700/60 p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-400">03 · Ongoing</span>
+              <span class="font-mono text-[11px] text-white/40">monthly</span>
+            </div>
+            <h3 class="mt-6 font-display text-[26px] tracking-[-0.02em] text-white">Ongoing engagement</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-white/65">If the pilot earns its keep — and it usually does — we roll into a flat-rate monthly engagement. Cancel any time, no claw-backs.</p>
+            <div class="mt-7 font-mono text-[11.5px] text-white/45 space-y-1">
+              <div>→ weekly demo</div>
+              <div>→ shared Linear board</div>
+              <div>→ fixed monthly invoice</div>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="bg-ink-900 text-bone border-y border-white/5">
+      <div class="mx-auto max-w-[1320px] px-5 sm:px-8 py-24">
+
+        <div class="grid grid-cols-12 gap-6 items-end mb-12">
+          <div class="col-span-12 md:col-span-7">
+            <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">§ 04 · What people say</div>
+            <h2 class="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-white">
+              Operators describe the work in their own words.
+            </h2>
+          </div>
+          <div class="col-span-12 md:col-span-5 md:text-right">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Quotes lightly edited for length. Names anonymised on request.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <figure class="group relative rounded-2xl border border-white/10 bg-ink-700/40 p-7 hover:border-white/20 transition-colors">
+            <div class="font-serif text-accent-400/80 text-[42px] leading-none">"</div>
+            <blockquote class="mt-1 text-[16.5px] leading-[1.55] text-white/90">
+              We were drowning in customer email. Quham built a triage bot in nine days that sorts, drafts, and flags the weird ones. My CX team got their evenings back.
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 text-[13px] text-white/55">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-accent-500/15 font-mono font-semibold text-accent-400">M</span>
+              <div>
+                <div class="text-white/85">M. — Founder</div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">DTC kitchenware · 22 staff</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="group relative rounded-2xl border border-white/10 bg-ink-700/40 p-7 hover:border-white/20 transition-colors">
+            <div class="font-serif text-accent-400/80 text-[42px] leading-none">"</div>
+            <blockquote class="mt-1 text-[16.5px] leading-[1.55] text-white/90">
+              Two days of Claude Code training and our small dev team is moving roughly twice as fast. He didn't sell us a course — he sat with us and shipped a feature.
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 text-[13px] text-white/55">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-accent-500/15 font-mono font-semibold text-accent-400">P</span>
+              <div>
+                <div class="text-white/85">P. Karlsson — CTO</div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">Fintech · Series A</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="group relative rounded-2xl border border-white/10 bg-ink-700/40 p-7 hover:border-white/20 transition-colors">
+            <div class="font-serif text-accent-400/80 text-[42px] leading-none">"</div>
+            <blockquote class="mt-1 text-[16.5px] leading-[1.55] text-white/90">
+              Inbound from ChatGPT went from zero to about a fifth of our pipeline in a quarter. The AEO work was unglamorous. It also worked.
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 text-[13px] text-white/55">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-accent-500/15 font-mono font-semibold text-accent-400">R</span>
+              <div>
+                <div class="text-white/85">R. — Head of Growth</div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">B2B SaaS · 14 staff</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="group relative rounded-2xl border border-white/10 bg-ink-700/40 p-7 hover:border-white/20 transition-colors">
+            <div class="font-serif text-accent-400/80 text-[42px] leading-none">"</div>
+            <blockquote class="mt-1 text-[16.5px] leading-[1.55] text-white/90">
+              Honest scoping. No talk of "transformation." We agreed a number, agreed an outcome, and that's what we got. Renewing for a second engagement.
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 text-[13px] text-white/55">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-accent-500/15 font-mono font-semibold text-accent-400">D</span>
+              <div>
+                <div class="text-white/85">D. Adeyemi — MD</div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">Property services · 40 staff</div>
+              </div>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="bg-bone text-ink-900">
+      <div class="mx-auto max-w-[1320px] px-5 sm:px-8 py-24">
+
+        <div class="grid grid-cols-12 gap-x-8 gap-y-10">
+
+          <!-- portrait placeholder: typographic monogram, hand-drawn rules -->
+          <div class="col-span-12 md:col-span-5 lg:col-span-4">
+            <div class="relative aspect-[4/5] w-full max-w-[380px] rounded-2xl bg-ink-900 overflow-hidden">
+              <!-- background pattern -->
+              <svg class="absolute inset-0 h-full w-full opacity-[0.07]" viewBox="0 0 200 250" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="diag" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#f5f3ee" stroke-width="0.6"/>
+                  </pattern>
+                </defs>
+                <rect width="200" height="250" fill="url(#diag)"/>
+              </svg>
+              <!-- monogram -->
+              <div class="absolute inset-0 flex items-end p-6">
+                <div class="w-full">
+                  <div class="font-serif text-bone text-[clamp(8rem,18vw,12rem)] leading-[0.78] tracking-[-0.04em] italic">Q.</div>
+                  <div class="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/60 flex items-center gap-2">
+                    <span class="block h-px w-6 bg-bone/40"></span>
+                    Quham Adefila · 1992
+                  </div>
+                </div>
+              </div>
+              <!-- corner marks -->
+              <div class="absolute top-3 left-3 h-3 w-3 border-t border-l border-bone/40"></div>
+              <div class="absolute top-3 right-3 h-3 w-3 border-t border-r border-bone/40"></div>
+              <div class="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-bone/40"></div>
+              <div class="absolute top-4 right-4 font-mono text-[9px] uppercase tracking-[0.18em] text-bone/45">portrait · pending</div>
+            </div>
+          </div>
+
+          <div class="col-span-12 md:col-span-7 lg:col-span-7 lg:col-start-6">
+            <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-900/55">§ 05 · About</div>
+            <h2 class="mt-4 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] tracking-[-0.03em]">
+              Hello — I'm <span class="font-serif italic font-normal">Quham.</span>
+            </h2>
+
+            <div class="mt-7 space-y-5 text-[16.5px] leading-[1.65] text-ink-900/80 max-w-[600px]">
+              <p>I'm Quham Adefila. Engineer turned consultant, based in London. I've spent the last decade shipping software at startups, and now I help operators put AI to work in their business — without the slideshow nonsense.</p>
+              <p>Most of the founders I work with don't need a strategy deck. They need someone in the trenches with them, who has shipped this kind of thing before, and who'll tell them honestly when AI is the wrong answer.</p>
+            </div>
+
+            <dl class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4 border-t border-ink-900/15 pt-8">
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/50">Years shipping</dt>
+                <dd class="mt-1.5 font-display text-[28px] tracking-[-0.02em] tabular-nums">10+</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/50">Pilots delivered</dt>
+                <dd class="mt-1.5 font-display text-[28px] tracking-[-0.02em] tabular-nums">23</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/50">Avg. time to ship</dt>
+                <dd class="mt-1.5 font-display text-[28px] tracking-[-0.02em] tabular-nums">14 <span class="text-[16px] text-ink-900/55">days</span></dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-900/50">Refund rate</dt>
+                <dd class="mt-1.5 font-display text-[28px] tracking-[-0.02em] tabular-nums">0%</dd>
+              </div>
+            </dl>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ BOOK CTA ============ -->
+    <section id="book" class="relative bg-ink-800 text-bone overflow-hidden">
+      <div class="hero-grid pointer-events-none absolute inset-0 opacity-30"></div>
+      <div class="pointer-events-none absolute -bottom-32 left-1/2 h-[420px] w-[820px] -translate-x-1/2 bg-accent-500/[0.10] blur-[120px]"></div>
+
+      <div class="relative mx-auto max-w-[1320px] px-5 sm:px-8 py-24">
+
+        <div class="grid grid-cols-12 gap-8 items-start">
+          <div class="col-span-12 lg:col-span-6">
+            <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">§ 06 · Let's talk</div>
+            <h2 class="mt-4 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[1.0] tracking-[-0.03em] text-white">
+              Book a 20-minute call.<br/>
+              <span class="font-serif italic font-normal text-white/90">If we're not a fit, I'll say so.</span>
+            </h2>
+            <p class="mt-6 max-w-[520px] text-[16px] leading-relaxed text-white/65">
+              I take on roughly two new clients a month. The call is free, there's no pitch, and you'll leave with at least one concrete idea you can use whether we work together or not.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#book" class="inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-[14.5px] font-semibold text-white hover:bg-accent-600 transition-colors shadow-[0_10px_40px_-10px_rgba(59,130,246,0.6)]">
+                Book a 20-min call
+                <svg class="h-3.5 w-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+              </a>
+              <a href="mailto:hello@quham.com" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-[14.5px] text-white/85 hover:bg-white/[0.07] hover:border-white/25 transition-colors">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3.5" width="12" height="9" rx="1.4"/><path d="M2.5 4.5l5.5 4 5.5-4"/></svg>
+                hello@quham.com
+              </a>
+            </div>
+          </div>
+
+          <!-- cal embed placeholder -->
+          <div class="col-span-12 lg:col-span-6">
+            <div class="rounded-2xl border border-white/10 bg-ink-700/50 overflow-hidden">
+              <div class="flex items-center justify-between border-b border-white/5 bg-ink-800/80 px-4 py-2.5">
+                <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+                  <span class="block h-1.5 w-1.5 rounded-full bg-signal animate-pulse-slow"></span>
+                  cal.com / quham / 20-min
+                </div>
+                <div class="font-mono text-[11px] text-white/35">embed →</div>
+              </div>
+
+              <div class="p-6">
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">Pick a slot</div>
+                <div class="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2">
+                  <!-- fake slot grid for visual weight; non-interactive -->
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center text-[12.5px] text-white/55">Mon 28</div>
+                  <div class="rounded-md border border-accent-500/35 bg-accent-500/10 py-2 text-center text-[12.5px] text-white">Tue 29</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center text-[12.5px] text-white/55">Wed 30</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center text-[12.5px] text-white/55">Thu 1</div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-3 sm:grid-cols-4 gap-2">
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center font-mono text-[12px] text-white/65">10:00</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center font-mono text-[12px] text-white/65">11:30</div>
+                  <div class="rounded-md border border-accent-500/40 bg-accent-500/15 py-2 text-center font-mono text-[12px] text-white">14:00</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center font-mono text-[12px] text-white/65">15:30</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center font-mono text-[12px] text-white/65">16:00</div>
+                  <div class="rounded-md border border-white/10 bg-white/[0.03] py-2 text-center font-mono text-[12px] text-white/65">17:30</div>
+                </div>
+
+                <div class="mt-6 rounded-lg border border-dashed border-white/15 bg-white/[0.02] p-4 text-center text-[12.5px] text-white/45">
+                  Cal.com embed will live here.<br/>
+                  <span class="font-mono uppercase tracking-[0.14em]">— placeholder —</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 px-1 text-[12px] text-white/45">London time. 20 min. No prep needed — just bring the question.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink-900 text-bone border-t border-white/5">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 py-12">
+      <div class="grid grid-cols-12 gap-6 items-end">
+        <div class="col-span-12 md:col-span-6">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-6 w-6 place-items-center rounded-[5px] bg-accent-500 font-mono text-[13px] font-bold text-ink-900">q</span>
+            <span class="font-mono text-[14px] tracking-tight"><span class="text-white/55">ai.</span><span class="text-white">quham</span></span>
+          </div>
+          <p class="mt-4 max-w-[420px] text-[13.5px] leading-relaxed text-white/55">
+            Solo AI consultancy. Real engineering. Usually shipped within 90 days.
+          </p>
+        </div>
+
+        <nav class="col-span-12 md:col-span-6 flex flex-wrap gap-x-6 gap-y-3 md:justify-end text-[13.5px] text-white/65">
+          <a class="hover:text-white transition-colors" href="#services">Services</a>
+          <a class="hover:text-white transition-colors" href="#about">About</a>
+          <a class="hover:text-white transition-colors" href="mailto:hello@quham.com">Contact</a>
+          <a class="hover:text-white transition-colors" href="#privacy">Privacy</a>
+        </nav>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
+        <div>© 2026 Quham Adefila</div>
+        <div class="flex items-center gap-2">
+          <span class="block h-1.5 w-1.5 rounded-full bg-signal animate-pulse-slow"></span>
+          Booking · April · London
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

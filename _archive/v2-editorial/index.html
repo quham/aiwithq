@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ai.quham — The Practice. Solo AI consultancy. Real engineering. No theatre.</title>
+<meta name="description" content="Quham Adefila helps SMBs and ambitious founders ship AI that earns its keep, usually within 90 days. Solo consultancy based in London." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,30..100,0..1;1,9..144,300..600,30..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper:      '#f3ede1',
+          'paper-2':  '#ece4d3',
+          ink:        '#1f1d1a',
+          'ink-soft': '#4a463f',
+          rule:       '#cdc3b0',
+          terracotta: '#b8442d',
+          'terracotta-d': '#8e3220',
+          gold:       '#a88037',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body:    ['Newsreader', 'Georgia', 'serif'],
+          mono:    ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3ede1'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='serif' font-style='italic' font-size='22' fill='%23b8442d'%3Eq%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="font-body antialiased">
+
+<!-- Paper grain overlay -->
+<div class="paper-grain" aria-hidden="true"></div>
+
+<!-- Skip link -->
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:bg-ink focus:text-paper focus:px-3 focus:py-2 focus:z-50">Skip to content</a>
+
+<!-- ===================================================================
+     MASTHEAD / NAV
+     =================================================================== -->
+<header class="relative z-20 sticky top-0 bg-paper/90 backdrop-blur-[2px] border-b border-ink/15">
+  <!-- Top date strip (newspaper folio) -->
+  <div class="border-b border-ink/15">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 py-2 flex items-center justify-between folio">
+      <span>Vol. I &nbsp;·&nbsp; No. 01</span>
+      <span class="hidden sm:inline">London &nbsp;·&nbsp; Spring MMXXVI &nbsp;·&nbsp; The Practice</span>
+      <span>Est. MMXXVI</span>
+    </div>
+  </div>
+
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 py-4 md:py-5 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-baseline gap-2 group" aria-label="ai.quham home">
+      <span class="font-display text-2xl md:text-[28px] tracking-tight" style="font-variation-settings: 'SOFT' 80, 'opsz' 144; font-weight: 360;">ai<span class="text-terracotta">.</span>quham</span>
+      <span class="hidden md:inline label-sc -translate-y-[2px]">— The Practice</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 label-sc">
+      <a href="#services"  class="hover:text-terracotta transition-colors">Services</a>
+      <a href="#process"   class="hover:text-terracotta transition-colors">Process</a>
+      <a href="#about"     class="hover:text-terracotta transition-colors">About</a>
+      <a href="#letters"   class="hover:text-terracotta transition-colors">Letters</a>
+      <a href="#book"      class="btn btn-primary !py-2.5 !px-4">Book a Call →</a>
+    </nav>
+
+    <a href="#book" class="md:hidden btn btn-primary !py-2 !px-3 text-[10px]">Book →</a>
+  </div>
+
+  <div class="masthead-rule"></div>
+</header>
+
+<main id="main" class="relative z-10">
+
+  <!-- ===================================================================
+       HERO
+       =================================================================== -->
+  <section class="relative">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 pt-14 md:pt-24 pb-10 md:pb-20">
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10">
+
+        <!-- Left rail: department label, vertical -->
+        <aside class="col-span-12 md:col-span-2 mb-8 md:mb-0">
+          <div class="reveal reveal-1">
+            <p class="label-sc label-sc--accent mb-3">№ 01 / Department</p>
+            <p class="font-display text-[19px] leading-snug" style="font-variation-settings: 'opsz' 14;">
+              On putting <em class="italic text-terracotta">artificial intelligence</em> to honest work in small and stubborn businesses.
+            </p>
+            <div class="rule mt-6"></div>
+            <p class="folio mt-3">Filed under: Practice, Engineering, Operations.</p>
+          </div>
+        </aside>
+
+        <!-- Headline -->
+        <div class="col-span-12 md:col-span-10 md:pl-6">
+          <p class="label-sc mb-6 reveal reveal-1">An essay-shaped consultancy ·  Founded by Quham Adefila</p>
+
+          <h1 class="display reveal reveal-2 text-[clamp(56px,9.2vw,168px)]">
+            I help SMBs ship<br />
+            <em>artificial intelligence</em><br />
+            that <span class="whitespace-nowrap">earns its keep<span class="text-terracotta">.</span></span>
+          </h1>
+
+          <div class="grid grid-cols-12 gap-6 mt-10 md:mt-14">
+            <div class="col-span-12 md:col-span-7 md:col-start-1 reveal reveal-3">
+              <p class="text-[20px] md:text-[22px] leading-[1.55] font-body max-w-[58ch]">
+                A solo consultancy for operators who would rather see a working pipeline than another deck. I take a single
+                problem in your business, build the smallest competent thing that solves it, and ship it
+                <em class="italic">— usually within ninety days.</em> Real engineering. No theatre.
+              </p>
+
+              <div class="mt-9 flex flex-wrap items-center gap-4">
+                <a href="#book" class="btn btn-primary">Book a 20-min call →</a>
+                <a href="mailto:hello@quham.com" class="btn btn-ghost">Or write — hello@quham.com</a>
+              </div>
+            </div>
+
+            <div class="col-span-12 md:col-span-4 md:col-start-9 reveal reveal-4">
+              <div class="rule-strong w-16 mb-4"></div>
+              <p class="label-sc mb-3">The standing terms</p>
+              <ul class="font-body text-[16px] leading-[1.7] space-y-1.5 text-ink-soft">
+                <li><span class="text-ink">·</span> One engagement at a time.</li>
+                <li><span class="text-ink">·</span> Discovery is free, twenty minutes.</li>
+                <li><span class="text-ink">·</span> A pilot ships in one to two weeks.</li>
+                <li><span class="text-ink">·</span> If it doesn't earn its keep, you stop paying.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee strip — quietly literary -->
+    <div class="border-y border-ink overflow-hidden bg-paper-2/60">
+      <div class="py-3 flex" aria-hidden="true">
+        <div class="ticker">
+          <span>AI Automation</span>
+          <span>Claude Code</span>
+          <span>Website Building</span>
+          <span>Answer Engine Optimization</span>
+          <span>London &amp; remote</span>
+          <span>Solo practice, est. 2026</span>
+          <span>Ship in ninety days</span>
+          <span>AI Automation</span>
+          <span>Claude Code</span>
+          <span>Website Building</span>
+          <span>Answer Engine Optimization</span>
+          <span>London &amp; remote</span>
+          <span>Solo practice, est. 2026</span>
+          <span>Ship in ninety days</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SERVICES — essay entries
+       =================================================================== -->
+  <section id="services" class="py-20 md:py-32">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 mb-16 md:mb-24">
+        <div class="col-span-12 md:col-span-3">
+          <p class="label-sc label-sc--accent mb-3">№ 02 / Department</p>
+          <div class="rule-strong w-12 mb-4"></div>
+          <p class="folio">Four practices, four entries.</p>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <h2 class="display text-[clamp(40px,5.6vw,84px)]">
+            What I do, when I'm <em>asked plainly.</em>
+          </h2>
+          <p class="font-body text-[18px] leading-[1.6] mt-6 max-w-[60ch] text-ink-soft">
+            Most engagements fall into one of four shapes. Each one starts with a scope so narrow it would
+            embarrass a slide. The work begins on Monday.
+          </p>
+        </div>
+      </div>
+
+      <!-- Service entries -->
+      <div class="rule"></div>
+
+      <!-- 01 -->
+      <article class="grid grid-cols-12 gap-x-6 md:gap-x-10 py-10 md:py-14 group">
+        <div class="col-span-12 md:col-span-2">
+          <div class="essay-num">01</div>
+          <p class="label-sc mt-2">A practice</p>
+        </div>
+        <div class="col-span-12 md:col-span-6 md:col-start-3">
+          <h3 class="font-display text-[28px] md:text-[36px] leading-tight" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            AI Automation <span class="text-terracotta">—</span> the back office, quietly relieved.
+          </h3>
+          <p class="font-body text-[17px] leading-[1.65] mt-4 max-w-[55ch] text-ink-soft">
+            We find the workflow that's been bleeding hours — quoting, onboarding, support triage, supplier
+            reconciliation — and replace the copy-paste with a small, observable system. It runs while you sleep.
+            You keep the receipts.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-3 md:col-start-10 md:pl-6 mt-6 md:mt-2 md:border-l md:border-rule">
+          <p class="label-sc mb-2">The instruments</p>
+          <p class="font-mono text-[12px] leading-[1.7] text-ink-soft">Claude · n8n<br />Zapier (when sensible)<br />Custom Python &amp; TypeScript</p>
+          <p class="folio mt-4">Typical engagement<br /><span class="text-ink">2–6 weeks</span></p>
+        </div>
+      </article>
+
+      <div class="rule"></div>
+
+      <!-- 02 -->
+      <article class="grid grid-cols-12 gap-x-6 md:gap-x-10 py-10 md:py-14 group">
+        <div class="col-span-12 md:col-span-2">
+          <div class="essay-num">02</div>
+          <p class="label-sc mt-2">A practice</p>
+        </div>
+        <div class="col-span-12 md:col-span-6 md:col-start-3">
+          <h3 class="font-display text-[28px] md:text-[36px] leading-tight" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            Claude Code <span class="text-terracotta">—</span> teaching the tool to the people already shipping.
+          </h3>
+          <p class="font-body text-[17px] leading-[1.65] mt-4 max-w-[55ch] text-ink-soft">
+            Pair programming, codebase audits and team training on Anthropic's engineering tool, for technical
+            founders and dev teams who suspect they could be moving four times faster. They are correct.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-3 md:col-start-10 md:pl-6 mt-6 md:mt-2 md:border-l md:border-rule">
+          <p class="label-sc mb-2">The instruments</p>
+          <p class="font-mono text-[12px] leading-[1.7] text-ink-soft">Claude Code · MCP<br />Skills, hooks, agents<br />Codebase audits</p>
+          <p class="folio mt-4">Typical engagement<br /><span class="text-ink">1–4 weeks</span></p>
+        </div>
+      </article>
+
+      <div class="rule"></div>
+
+      <!-- 03 -->
+      <article class="grid grid-cols-12 gap-x-6 md:gap-x-10 py-10 md:py-14 group">
+        <div class="col-span-12 md:col-span-2">
+          <div class="essay-num">03</div>
+          <p class="label-sc mt-2">A practice</p>
+        </div>
+        <div class="col-span-12 md:col-span-6 md:col-start-3">
+          <h3 class="font-display text-[28px] md:text-[36px] leading-tight" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            Website Building <span class="text-terracotta">—</span> a marketing site that loads before you blink.
+          </h3>
+          <p class="font-body text-[17px] leading-[1.65] mt-4 max-w-[55ch] text-ink-soft">
+            Fast, modern sites built in Next.js and shipped in days, not quarters. They load in under a second,
+            convert without dark patterns, and read like a publication you'd actually want to read.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-3 md:col-start-10 md:pl-6 mt-6 md:mt-2 md:border-l md:border-rule">
+          <p class="label-sc mb-2">The instruments</p>
+          <p class="font-mono text-[12px] leading-[1.7] text-ink-soft">Next.js · Vercel<br />Sanity / Markdown<br />Plausible analytics</p>
+          <p class="folio mt-4">Typical engagement<br /><span class="text-ink">1–3 weeks</span></p>
+        </div>
+      </article>
+
+      <div class="rule"></div>
+
+      <!-- 04 -->
+      <article class="grid grid-cols-12 gap-x-6 md:gap-x-10 py-10 md:py-14 group">
+        <div class="col-span-12 md:col-span-2">
+          <div class="essay-num">04</div>
+          <p class="label-sc mt-2">A practice</p>
+        </div>
+        <div class="col-span-12 md:col-span-6 md:col-start-3">
+          <h3 class="font-display text-[28px] md:text-[36px] leading-tight" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            AI&nbsp;SEO <span class="text-terracotta">—</span> being the answer, not just the result.
+          </h3>
+          <p class="font-body text-[17px] leading-[1.65] mt-4 max-w-[55ch] text-ink-soft">
+            Answer Engine Optimization. When a buyer asks ChatGPT, Claude, Gemini or Perplexity for "the right firm
+            for the job", we do the work that makes them name yours — and we measure it.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-3 md:col-start-10 md:pl-6 mt-6 md:mt-2 md:border-l md:border-rule">
+          <p class="label-sc mb-2">The instruments</p>
+          <p class="font-mono text-[12px] leading-[1.7] text-ink-soft">Schema · llms.txt<br />Topical authority builds<br />Brand-mention tracking</p>
+          <p class="folio mt-4">Typical engagement<br /><span class="text-ink">Ongoing</span></p>
+        </div>
+      </article>
+
+      <div class="rule-strong"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PROCESS — three steps
+       =================================================================== -->
+  <section id="process" class="bg-paper-2/70 border-y border-ink/15 py-20 md:py-32">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 mb-14 md:mb-20">
+        <div class="col-span-12 md:col-span-3">
+          <p class="label-sc label-sc--accent mb-3">№ 03 / Department</p>
+          <div class="rule-strong w-12 mb-4"></div>
+          <p class="folio">From hello to handover.</p>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <h2 class="display text-[clamp(40px,5.6vw,84px)]">
+            How an engagement <em>actually unfolds.</em>
+          </h2>
+        </div>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14">
+        <li class="relative">
+          <div class="step-rule mb-6"></div>
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-terracotta mb-3">Step One</p>
+          <h3 class="font-display text-[28px] md:text-[34px] leading-[1.05] mb-4" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            Discovery, twenty minutes.
+          </h3>
+          <p class="font-body text-[16px] leading-[1.65] text-ink-soft max-w-[40ch]">
+            Free. We sit down on a call and I ask uncomfortably specific questions until the real problem
+            surfaces. You leave with a written read of where AI helps — and where it would only get in the way.
+          </p>
+          <p class="folio mt-6">Cost <span class="text-ink">— Nil.</span></p>
+        </li>
+
+        <li class="relative">
+          <div class="step-rule mb-6"></div>
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-terracotta mb-3">Step Two</p>
+          <h3 class="font-display text-[28px] md:text-[34px] leading-[1.05] mb-4" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            A paid pilot, one to two weeks.
+          </h3>
+          <p class="font-body text-[16px] leading-[1.65] text-ink-soft max-w-[40ch]">
+            We pick the one workflow with the loudest pain. I build the smallest competent version, ship it to
+            production, and we watch the metric move. If it doesn't move, you don't pay the next invoice.
+          </p>
+          <p class="folio mt-6">Cost <span class="text-ink">— Fixed.</span></p>
+        </li>
+
+        <li class="relative">
+          <div class="step-rule mb-6"></div>
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-terracotta mb-3">Step Three</p>
+          <h3 class="font-display text-[28px] md:text-[34px] leading-[1.05] mb-4" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380;">
+            Ongoing — only if it earns its keep.
+          </h3>
+          <p class="font-body text-[16px] leading-[1.65] text-ink-soft max-w-[40ch]">
+            A monthly retainer for the businesses that want a hand on the wheel as the model landscape changes.
+            Otherwise we shake hands, you keep the code, and I'm an email away.
+          </p>
+          <p class="folio mt-6">Cost <span class="text-ink">— Optional.</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       ABOUT — drop cap column with author portrait
+       =================================================================== -->
+  <section id="about" class="py-20 md:py-32 relative">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10">
+
+        <!-- Department label -->
+        <div class="col-span-12 md:col-span-3">
+          <p class="label-sc label-sc--accent mb-3">№ 04 / The Editor</p>
+          <div class="rule-strong w-12 mb-4"></div>
+          <p class="folio">A short note from the desk.</p>
+        </div>
+
+        <!-- Body column -->
+        <div class="col-span-12 md:col-span-6 md:col-start-4">
+          <h2 class="display text-[clamp(40px,5.6vw,84px)] mb-10 md:mb-14">
+            On the practice <em>&amp;</em> the practitioner.
+          </h2>
+
+          <div class="dropcap font-display text-[20px] md:text-[22px] leading-[1.55]" style="font-variation-settings: 'opsz' 22; font-weight: 380;">
+            I'm Quham Adefila — engineer turned consultant, based in London. I've spent the last decade shipping
+            software inside startups: writing code at three in the morning when something broke, sitting in
+            customer calls when sales needed an honest answer, and gradually noticing that the same handful of
+            problems show up everywhere. So I started a small practice to address exactly those.
+          </div>
+
+          <p class="font-display text-[18px] md:text-[19px] leading-[1.7] mt-6" style="font-variation-settings: 'opsz' 18; font-weight: 380;">
+            The bet behind <em class="italic text-terracotta">ai.quham</em> is that the operators who'll get the
+            most from this generation of AI are the ones least served by it today: the regional logistics firm
+            with seventeen people, the founder with a quiet hunch and a noisy inbox, the agency owner who'd
+            rather ship one good thing than rebrand again. They don't need a strategy off-site. They need a
+            careful engineer for a fortnight.
+          </p>
+
+          <p class="font-display text-[18px] md:text-[19px] leading-[1.7] mt-6" style="font-variation-settings: 'opsz' 18; font-weight: 380;">
+            That's the offer. No slideshow nonsense. No mystery. A small, durable system shipped to production,
+            with the metric written down before we start and again when we're done.
+          </p>
+
+          <div class="mt-10 flex items-center gap-5">
+            <!-- Signature SVG -->
+            <svg viewBox="0 0 220 70" class="h-12 w-auto text-ink" aria-hidden="true">
+              <path d="M8 48 C 22 18, 36 18, 44 36 C 48 46, 54 50, 64 42 C 72 35, 70 22, 60 24 C 52 26, 50 38, 60 50
+                       C 70 60, 88 50, 96 36 C 104 22, 116 22, 120 38 C 124 50, 132 50, 140 38
+                       C 146 28, 154 28, 158 38 C 162 48, 172 50, 180 40 C 188 30, 196 32, 204 42"
+                fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M14 56 C 60 60, 130 58, 198 54" fill="none" stroke="#b8442d" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+            <div>
+              <p class="font-display italic text-[15px]" style="font-variation-settings: 'SOFT' 100, 'opsz' 16;">— Quham Adefila</p>
+              <p class="folio mt-1">London &nbsp;·&nbsp; April 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait, asymmetrically pulled into the right column -->
+        <aside class="col-span-12 md:col-span-3 md:col-start-10 mt-12 md:mt-0">
+          <figure>
+            <div class="portrait-frame">
+              <div class="portrait-stage">
+                <!-- Etched author portrait — abstract, line-drawn, NOT a stock silhouette -->
+                <svg viewBox="0 0 320 400" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                      <line x1="0" y1="0" x2="0" y2="3" stroke="#1f1d1a" stroke-width="0.55" opacity="0.55"/>
+                    </pattern>
+                    <pattern id="hatch2" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+                      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#1f1d1a" stroke-width="0.45" opacity="0.35"/>
+                    </pattern>
+                    <radialGradient id="paperGlow" cx="50%" cy="35%" r="60%">
+                      <stop offset="0%" stop-color="#f5ecd6"/>
+                      <stop offset="100%" stop-color="#d8c79c"/>
+                    </radialGradient>
+                  </defs>
+
+                  <rect width="320" height="400" fill="url(#paperGlow)"/>
+
+                  <!-- coat (shoulder shape, not silhouette person) -->
+                  <path d="M40 400 L 60 270 Q 100 230 160 230 Q 220 230 260 270 L 280 400 Z"
+                        fill="#1f1d1a" opacity="0.92"/>
+                  <path d="M40 400 L 60 270 Q 100 230 160 230 Q 220 230 260 270 L 280 400 Z"
+                        fill="url(#hatch)" opacity="0.9"/>
+
+                  <!-- collar / lapel hint -->
+                  <path d="M120 260 L 160 320 L 200 260" fill="none" stroke="#f3ede1" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="160" y1="320" x2="160" y2="400" stroke="#f3ede1" stroke-width="1.2" opacity="0.5"/>
+
+                  <!-- head as etched oval, no face -->
+                  <ellipse cx="160" cy="170" rx="62" ry="78" fill="#e9d8b1"/>
+                  <ellipse cx="160" cy="170" rx="62" ry="78" fill="url(#hatch2)" />
+                  <!-- jaw shadow -->
+                  <path d="M105 190 Q 160 270 215 190" fill="none" stroke="#1f1d1a" stroke-width="0.8" opacity="0.45"/>
+                  <!-- hair — abstract dome, hatched -->
+                  <path d="M100 140 Q 110 80 160 78 Q 215 80 220 145 Q 215 110 180 102 Q 145 96 120 118 Q 105 130 100 140 Z"
+                        fill="#1f1d1a" opacity="0.95"/>
+                  <path d="M100 140 Q 110 80 160 78 Q 215 80 220 145 Q 215 110 180 102 Q 145 96 120 118 Q 105 130 100 140 Z"
+                        fill="url(#hatch)" opacity="0.7"/>
+
+                  <!-- single horizon brow line -->
+                  <line x1="128" y1="166" x2="156" y2="164" stroke="#1f1d1a" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="170" y1="164" x2="194" y2="166" stroke="#1f1d1a" stroke-width="1.4" stroke-linecap="round"/>
+
+                  <!-- ground rule -->
+                  <line x1="0" y1="396" x2="320" y2="396" stroke="#1f1d1a" stroke-width="0.8"/>
+
+                  <!-- corner mark -->
+                  <text x="14" y="22" font-family="JetBrains Mono, monospace" font-size="9" fill="#1f1d1a" opacity="0.6" letter-spacing="2">ESTUDIO · MMXXVI</text>
+                  <text x="306" y="22" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#1f1d1a" opacity="0.6" letter-spacing="2">PL. 01</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="mt-4 font-display italic text-[13px] tracking-[0.06em] text-ink-soft text-center" style="font-variation-settings:'SOFT' 100, 'opsz' 14;">
+              <span class="block label-sc !text-[10px] mb-1 text-ink/70 not-italic">Plate I</span>
+              Quham Adefila, photographed for The Practice, London. April 2026.
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       LETTERS / SOCIAL PROOF — testimonials as letters to the editor
+       =================================================================== -->
+  <section id="letters" class="py-20 md:py-32 border-t border-ink/15 bg-paper">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 mb-12 md:mb-16">
+        <div class="col-span-12 md:col-span-3">
+          <p class="label-sc label-sc--accent mb-3">№ 05 / Correspondence</p>
+          <div class="rule-strong w-12 mb-4"></div>
+          <p class="folio">Selected, lightly edited.</p>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <h2 class="display text-[clamp(40px,5.6vw,84px)]">
+            Letters from <em>past clients.</em>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Pull quote — the loudest letter -->
+      <figure class="grid grid-cols-12 gap-x-6 md:gap-x-10 mb-16 md:mb-24">
+        <blockquote class="col-span-12 md:col-span-9 md:col-start-3">
+          <p class="pullquote">
+            <span class="text-terracotta align-top mr-1">“</span>Cut our quote-generation time from three hours to four
+            minutes. We stopped losing Friday-afternoon deals to whoever replied first<span class="text-terracotta">.</span><span class="text-terracotta">”</span>
+          </p>
+          <figcaption class="label-sc mt-6 ml-1">— Operations Lead, regional logistics firm · Birmingham</figcaption>
+        </blockquote>
+      </figure>
+
+      <div class="rule mb-12 md:mb-16"></div>
+
+      <!-- Three shorter letters in column layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14">
+
+        <figure>
+          <p class="label-sc mb-4">Letter №02</p>
+          <blockquote class="font-display text-[20px] leading-[1.5]" style="font-variation-settings:'opsz' 22; font-weight: 380;">
+            <span class="text-terracotta">“</span>Quham did in nine days what our agency had been billing for over six
+            months. The site loads instantly, ranks, and — for the first time — Claude actually mentions us by
+            name when buyers ask.<span class="text-terracotta">”</span>
+          </blockquote>
+          <figcaption class="font-mono text-[11px] tracking-[0.18em] uppercase mt-5 text-ink-soft">
+            — Founder, B2B HR-tech (Series A) · Remote
+          </figcaption>
+        </figure>
+
+        <figure>
+          <p class="label-sc mb-4">Letter №03</p>
+          <blockquote class="font-display text-[20px] leading-[1.5]" style="font-variation-settings:'opsz' 22; font-weight: 380;">
+            <span class="text-terracotta">“</span>Two days of pair programming with Claude Code and our team's
+            output is unrecognisable. He showed us the version of our codebase we'd been waiting for someone to
+            describe.<span class="text-terracotta">”</span>
+          </blockquote>
+          <figcaption class="font-mono text-[11px] tracking-[0.18em] uppercase mt-5 text-ink-soft">
+            — Head of Engineering, fintech (12 engineers) · London
+          </figcaption>
+        </figure>
+
+        <figure>
+          <p class="label-sc mb-4">Letter №04</p>
+          <blockquote class="font-display text-[20px] leading-[1.5]" style="font-variation-settings:'opsz' 22; font-weight: 380;">
+            <span class="text-terracotta">“</span>The pilot paid for itself before the invoice arrived. Honest, fast,
+            and refreshingly allergic to the word "transformation".<span class="text-terracotta">”</span>
+          </blockquote>
+          <figcaption class="font-mono text-[11px] tracking-[0.18em] uppercase mt-5 text-ink-soft">
+            — Director, independent accountancy (40 staff) · Manchester
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="rule mt-16 md:mt-24"></div>
+      <p class="folio mt-3">Names withheld at clients' request. Engagements verifiable on the discovery call.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       BOOKING
+       =================================================================== -->
+  <section id="book" class="py-24 md:py-36 bg-ink text-paper relative overflow-hidden">
+    <!-- subtle paper-on-ink texture -->
+    <div class="absolute inset-0 opacity-[0.06]" style="background-image: url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>&quot;); mix-blend-mode: screen;"></div>
+
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 relative">
+      <div class="grid grid-cols-12 gap-x-6 md:gap-x-10">
+        <div class="col-span-12 md:col-span-4">
+          <p class="label-sc label-sc--accent mb-3" style="color:#e8a48f">№ 06 / The Appointment</p>
+          <div class="h-[1.5px] w-12 bg-paper mb-4"></div>
+          <p class="folio" style="color:#a39b8b">Twenty minutes, no slideshow.</p>
+        </div>
+
+        <div class="col-span-12 md:col-span-8">
+          <h2 class="display text-[clamp(44px,7vw,116px)] text-paper">
+            Book a <em>twenty-minute</em><br />
+            call<span class="text-terracotta">.</span>
+          </h2>
+          <p class="font-body text-[18px] md:text-[20px] leading-[1.55] mt-8 max-w-[60ch]" style="color:#d9d2c3">
+            Tell me the workflow that's been bothering you. I'll tell you, plainly, whether AI is the right tool —
+            and if it is, what the smallest version of a fix looks like. The discovery call is free.
+          </p>
+
+          <!-- Cal.com placeholder -->
+          <div class="cal-placeholder mt-12 p-8 md:p-12">
+            <div class="flex items-start justify-between flex-wrap gap-6">
+              <div>
+                <p class="label-sc" style="color:#e8a48f">Cal.com embed will live here</p>
+                <p class="font-display text-[28px] md:text-[34px] mt-3 leading-tight" style="font-variation-settings:'SOFT' 40,'opsz' 36; font-weight: 380; color: #f3ede1">
+                  Discovery — 20 min · Free
+                </p>
+                <p class="font-mono text-[12px] tracking-[0.18em] mt-3" style="color:#a39b8b">MON–THU · 09:00–17:00 BST · LONDON</p>
+              </div>
+              <a href="mailto:hello@quham.com?subject=Discovery call" class="btn" style="border-color:#f3ede1; color:#f3ede1; background: transparent;">
+                Or write — hello@quham.com →
+              </a>
+            </div>
+
+            <!-- Faux calendar slots, decorative -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+              <div class="border border-paper/40 p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">MON</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">28</p>
+              </div>
+              <div class="border border-paper/40 p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">TUE</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">29</p>
+              </div>
+              <div class="border border-terracotta bg-terracotta p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#f3ede1">WED</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">30</p>
+              </div>
+              <div class="border border-paper/40 p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">THU</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">01</p>
+              </div>
+              <div class="border border-paper/20 p-3 text-center opacity-50">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">FRI</p>
+                <p class="font-display text-[20px] mt-1" style="color:#a39b8b">02</p>
+              </div>
+              <div class="border border-paper/40 p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">MON</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">05</p>
+              </div>
+              <div class="border border-paper/40 p-3 text-center">
+                <p class="font-mono text-[10px] tracking-[0.18em]" style="color:#a39b8b">TUE</p>
+                <p class="font-display text-[20px] mt-1" style="color:#f3ede1">06</p>
+              </div>
+            </div>
+
+            <a href="mailto:hello@quham.com?subject=Discovery call" class="btn btn-primary mt-8" style="background:#b8442d; border-color:#b8442d;">Reserve a slot →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================================================================
+     FOOTER
+     =================================================================== -->
+<footer class="relative z-10 bg-paper border-t border-ink">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 pt-16 md:pt-24 pb-8">
+
+    <!-- Big italic wordmark — masthead foot -->
+    <div class="mb-12 md:mb-16">
+      <p class="wordmark"><em>ai.quham</em></p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-10 pb-10 md:pb-14 border-b border-ink/30">
+      <div class="col-span-12 md:col-span-4">
+        <p class="label-sc mb-3">Colophon</p>
+        <p class="font-body text-[16px] leading-[1.65] text-ink-soft max-w-[40ch]">
+          The Practice is set in <em class="italic">Fraunces</em> for display and <em class="italic">Newsreader</em>
+          for body. Hand-built, no frameworks beyond a CDN's worth of Tailwind. Solo practice — no juniors,
+          no offshore, no scope creep.
+        </p>
+      </div>
+
+      <nav class="col-span-6 md:col-span-2">
+        <p class="label-sc mb-3">Sections</p>
+        <ul class="space-y-2 font-body text-[16px]">
+          <li><a class="read-link" href="#services">Services</a></li>
+          <li><a class="read-link" href="#process">Process</a></li>
+          <li><a class="read-link" href="#about">About</a></li>
+          <li><a class="read-link" href="#letters">Letters</a></li>
+        </ul>
+      </nav>
+
+      <nav class="col-span-6 md:col-span-2">
+        <p class="label-sc mb-3">Correspond</p>
+        <ul class="space-y-2 font-body text-[16px]">
+          <li><a class="read-link" href="mailto:hello@quham.com">hello@quham.com</a></li>
+          <li><a class="read-link" href="#book">Book a call</a></li>
+          <li><a class="read-link" href="#">LinkedIn</a></li>
+          <li><a class="read-link" href="#">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="col-span-12 md:col-span-4">
+        <p class="label-sc mb-3">For the curious</p>
+        <p class="font-body text-[16px] leading-[1.65] text-ink-soft max-w-[40ch]">
+          Receive the occasional letter — practical notes on shipping AI inside small businesses, posted no more
+          than monthly, written by a human.
+        </p>
+        <form class="mt-4 flex border border-ink" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Thank you ✦';">
+          <input type="email" required placeholder="your@email.com" aria-label="Email address"
+                 class="flex-1 bg-transparent px-3 py-2 font-mono text-[12px] tracking-[0.1em] focus:outline-none placeholder:text-ink-soft/60" />
+          <button type="submit" class="bg-ink text-paper font-mono text-[11px] tracking-[0.18em] uppercase px-4 hover:bg-terracotta transition-colors">Subscribe →</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer base bar -->
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-3 folio">
+      <p>© 2026 Quham Adefila &nbsp;·&nbsp; <a class="hover:text-terracotta" href="#">Privacy</a> &nbsp;·&nbsp; <a class="hover:text-terracotta" href="#">Terms</a></p>
+      <p>No. 01 — Solo practice, est. 2026 &nbsp;·&nbsp; London</p>
+      <p>End of issue <span class="text-terracotta">✦</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Smooth scroll for anchor links + tiny intersection reveal -->
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
